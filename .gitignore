@@ -1,0 +1,13 @@
+# --- Private reflection data — never commit or push ---
+# Your chosen sources, your tracker/answers, and any dropped source files.
+reflection/private/
+
+# --- Runtime / generated ---
+supervisor.log
+__pycache__/
+*.pyc
+*.tmp
+demo_loop_output.txt
+
+# --- Local machine config ---
+.claude/settings.local.json

@@ -1,0 +1,13 @@
+{
+  "tasks": [
+    {
+      "id": "weekly-reflection-prep",
+      "notes": "Recurring loop task. Every Sunday 19:00 (local) it generates this week's reflection from the user's configured source(s) in reflection/private/config.json and writes a dated block to the private tracker. Book-agnostic. Canonical prompt: reflection/generate.md. Fill it in afterwards with /reflect.",
+      "schedule": { "every": "week", "weekday": "sun", "time": "19:00" },
+      "next_run_at": "2026-07-05T19:00:00",
+      "status": "scheduled",
+      "notify": "Your weekly reflection is ready — open Claude Code and run /reflect.",
+      "prompt": "Generate this week's reflection entry from the user's configured source(s). Paths are relative to the agent_loop project root (the current directory). 1) Read reflection/private/config.json. If it does NOT exist, write a short note to reflection/private/_REFLECTION_DUE.md telling the user to create it by copying reflection/config.example.json, then stop — do not invent sources. 2) Resolve each entry in 'sources': if it has a 'file', read that file from reflection/private/sources/; otherwise use your own knowledge of the named work (title + author), doing a quick web check if unsure of a specific framework rather than inventing it. 3) Open the tracker named by config.tracker (default reflection/private/tracker.md). Determine today's date (YYYY-MM-DD). Count existing dated entries and read the most recent 'FOCUS:' line to choose THIS WEEK'S rotating focus — a different idea/theme/chapter from the source(s) than recent weeks, weighting any 'focus_areas'. 4) Compose this week's block exactly in this shape (keep the headings; write the focus prompts grounded in the source; leave every answer line blank): a line 'WEEK OF: <date>', a line 'FOCUS: <this week's idea>', then a 'CORE' section with 3 fixed questions (1. How was your week overall, 1-10, and why? 2. What did you actually apply from the source this week? 3. One thing to carry into next week?), then a 'THIS WEEK — <focus>' section with 2-3 prompts grounded in the focus idea. 5) Append the block under the tracker's '## Entries' heading, below any existing blocks, and add a row to the at-a-glance grid (this week's date + the focus + blank score/one-thing). Preserve ALL existing content exactly — never overwrite or fill earlier weeks. 6) Write reflection/private/_REFLECTION_DUE.md, verify the block and grid row are present, then stop. Do NOT answer any prompt — only prepare the dated, blank entry."
+    }
+  ]
+}

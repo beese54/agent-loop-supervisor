@@ -1,0 +1,15 @@
+{
+  "_README": "Copy this to reflection/private/config.json and edit. private/ is gitignored, so your real choices stay off GitHub. List any mix of books and papers. Name well-known books (the agent uses its own knowledge + a web check); for papers or niche works, drop a file in private/sources/ and point to it with 'file'. 'focus_areas' (optional) bias the weekly rotation. 'cadence' documents the schedule — keep it in sync with the weekly task's schedule in ../tasks.json.",
+
+  "sources": [
+    { "type": "book",  "title": "Meditations",            "author": "Marcus Aurelius" },
+    { "type": "book",  "title": "Man's Search for Meaning", "author": "Viktor E. Frankl" },
+    { "type": "paper", "title": "Some paper you uploaded", "file": "sources/example-paper.pdf" }
+  ],
+
+  "focus_areas": ["a theme you most want to work on", "another priority"],
+
+  "cadence": { "every": "week", "weekday": "sun", "time": "19:00" },
+
+  "tracker": "reflection/private/tracker.md"
+}

@@ -1,0 +1,33 @@
+{
+  "_README": "Reference task queue. Copy a task into tasks.json (or run with --queue tasks.template.json) and edit. Each task is one 'loop' run as a single `claude -p` call. JSON has no comments, so per-task guidance lives in the 'notes' field (the supervisor ignores it). Only 'id' and 'prompt' are required; 'status' defaults to 'pending'. RECURRING tasks add a 'schedule' object (times are local) and reschedule themselves after each success instead of finishing. A 'notify' string drops brooks-playbook/_REFLECTION_DUE.md + logs a banner on success. The supervisor adds 'attempts', 'started_at', 'finished_at', 'last_run_at', 'next_run_at', 'output', and 'error' as it runs. See SUPERVISOR.md for the full schema and the authoring template.",
+
+  "tasks": [
+    {
+      "id": "example-recurring-weekly",
+      "notes": "RECURRING: schedule = {every, weekday (mon..sun), time HH:MM, local}. After each success the supervisor sets status to 'scheduled' and next_run_at to the next occurrence. Add a 'notify' string to be signalled when it finishes. This is the pattern the live weekly-reflection-prep task uses.",
+      "schedule": { "every": "week", "weekday": "sun", "time": "19:00" },
+      "status": "scheduled",
+      "notify": "Weekly task finished.",
+      "prompt": "Do the bounded weekly chore here. Make ONE change, verify it, and stop. Never touch anything outside the stated scope."
+    },
+    {
+      "id": "example-recurring-daily",
+      "notes": "RECURRING daily at a local time. Use {every:'day', time:'HH:MM'}.",
+      "schedule": { "every": "day", "time": "06:30" },
+      "status": "scheduled",
+      "prompt": "Do the bounded daily chore here, verify by the same check each time, and stop."
+    },
+    {
+      "id": "example-bounded-edit",
+      "notes": "ONE-SHOT. AUTHORING TEMPLATE: [bounded task] -> after each change [run the same check] and keep only improvements -> stop when [goal / limit / no progress] -> ask before [approval-gated action].",
+      "prompt": "In ./src, find the single function with the worst readability and add a docstring plus inline comments explaining it. After the edit, run `python -m py_compile` on the changed file and keep the change only if it still compiles. Change exactly one function, then stop. Do not alter program behavior or touch tests.",
+      "status": "pending"
+    },
+    {
+      "id": "demo-haiku",
+      "notes": "ONE-SHOT, safe, self-contained. Demonstrates the loop anatomy (bounded action -> self-verify -> stop) without touching anything else. Good first smoke test. Running it consumes a little Pro usage.",
+      "prompt": "Write a haiku about feedback loops to a file named demo_loop_output.txt in the current directory. Then read that file back and verify it contains exactly 3 non-empty lines. If it does not, fix the file and verify again. Stop as soon as it has exactly 3 non-empty lines. Do not create, edit, or delete any other file.",
+      "status": "pending"
+    }
+  ]
+}
